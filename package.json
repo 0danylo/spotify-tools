@@ -8,6 +8,9 @@
     "request": "^2.88.2",
     "vercel": "^32.3.0"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "name": "spotify-collage",
   "version": "1.0.0",
   "main": "index.js",
