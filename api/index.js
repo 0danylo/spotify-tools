@@ -1,3 +1,4 @@
+const path = require('path')
 const express = require('express')
 const request = require('request')
 const cors = require('cors')
@@ -7,6 +8,9 @@ const cookieParser = require('cookie-parser')
 const clientID = 'b73bb6d645664a5c8648994b4b95a763'
 const clientSecret = process.env.CLIENT_SECRET
 const callbackPath = '/callback'
+
+// Every permission the tools use. Add to this list when a new tool needs more.
+const scopes = ['playlist-read-private', 'user-library-read', 'user-read-recently-played', 'user-top-read']
 
 const stateKey = 'spotify_auth_state';
 const app = express();
@@ -58,7 +62,7 @@ const generateRandomString = length => {
     return text;
 };
 
-app.use(express.static(__dirname + '../public'))
+app.use(express.static(path.join(__dirname, '..', 'public')))
     .use(cors())
     .use(cookieParser());
 
@@ -72,12 +76,11 @@ app.get('/login', (req, res) => {
         return res.status(500).send(error.message);
     }
 
-    const scope = 'playlist-read-private';
     res.redirect('https://accounts.spotify.com/authorize?' +
         querystring.stringify({
             response_type: 'code',
             client_id: clientID,
-            scope: scope,
+            scope: scopes.join(' '),
             redirect_uri: redirectURI,
             state: state
         }));
@@ -138,6 +141,12 @@ app.get('/callback', (req, res) => {
         });
     }
 });
+
+// Vercel imports this file. Running it directly starts a local server.
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
+}
 
 module.exports = app;
 module.exports.resolveRedirectURI = resolveRedirectURI;
