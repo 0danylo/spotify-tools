@@ -1,4 +1,3 @@
-const path = require('path')
 const express = require('express')
 const request = require('request')
 const cors = require('cors')
@@ -62,8 +61,10 @@ const generateRandomString = length => {
     return text;
 };
 
-app.use(express.static(path.join(__dirname, '..', 'public')))
-    .use(cors())
+// On Vercel, files in public/ are served before requests reach this app. Locally,
+// dev-server.js serves them. Don't reference that folder here: Vercel would copy it
+// into this function and try to compile the browser code.
+app.use(cors())
     .use(cookieParser());
 
 app.get('/login', (req, res) => {
@@ -141,12 +142,6 @@ app.get('/callback', (req, res) => {
         });
     }
 });
-
-// Vercel imports this file. Running it directly starts a local server.
-if (require.main === module) {
-    const port = process.env.PORT || 3000;
-    app.listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
-}
 
 module.exports = app;
 module.exports.resolveRedirectURI = resolveRedirectURI;
