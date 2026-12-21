@@ -1,4 +1,4 @@
-const Formats = Object.freeze({
+export const Formats = Object.freeze({
     ONE: Symbol("one"),
     TWO: Symbol("two"),
     THREE_BASIC: Symbol("three_basic"),
@@ -21,18 +21,21 @@ const SQRT_2 = 1.41421
 const SQRT_3 = 1.73205
 const SQRT_4 = 2
 
+// Takes Spotify track objects and returns the covers to draw and where to draw
+// them, on a 300x300 canvas. Each location is [x, y, size].
 export const getTopCovers = tracks => {
     let freqs = new Map();
     let lens = new Map();
 
     tracks.forEach(track => {
-        const images = track.track.album.images;
+        // Removed songs come back as null, and local files have no cover art.
+        const images = track?.album?.images ?? [];
         if (images.length < 2) {
             return;
         }
 
         const url = images[1].url;
-        const length = track.track.duration_ms;
+        const length = track.duration_ms;
 
         if (freqs.has(url)) {
             freqs.set(url, freqs.get(url) + 1);
@@ -105,7 +108,7 @@ const getFormat = tracks => {
     }
 }
 
-const getLocations = format => {
+export const getLocations = format => {
     const max = 300;
     let ret, s = max;
 
@@ -218,10 +221,11 @@ const getLocations = format => {
         s = max / 5;
         ret = [
             [0, 0, 2], [3, 3, 2],
-            [2, 0, 1], [3, 0, 1],
-            [2, 1, 1], [3, 1, 1],
-            [0, 2, 1], [1, 2, 1],
-            [0, 3, 1], [1, 3, 1],
+            [2, 0, 1], [3, 0, 1], [4, 0, 1],
+            [2, 1, 1], [3, 1, 1], [4, 1, 1],
+            [0, 2, 1], [1, 2, 1], [2, 2, 1], [3, 2, 1], [4, 2, 1],
+            [0, 3, 1], [1, 3, 1], [2, 3, 1],
+            [0, 4, 1], [1, 4, 1], [2, 4, 1],
         ];
     } else if (format === Formats.FIVE_TRIO) {
         s = max / 5;
