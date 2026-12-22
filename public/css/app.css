@@ -1,11 +1,12 @@
 :root {
     color-scheme: dark;
-    --page: #202020;
-    --panel: #2a2a2a;
-    --panel-hover: #333;
-    --line: #3d3d3d;
-    --text: #e8e8e8;
-    --muted: #a8a8a8;
+    /* Black page and greys shared with the projects page that links here */
+    --page: #000;
+    --panel: #0b0b0d;
+    --panel-hover: #16161a;
+    --line: #38383b;
+    --text: #f2f2f2;
+    --muted: #b4b4b8;
     --accent: #1ed760;
 }
 
@@ -148,20 +149,29 @@ button.primary:hover {
 .tools a {
     display: block;
     height: 100%;
-    padding: 20px;
+    padding: 20px 24px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 14px;
     background: var(--panel);
     text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
 }
 
 .tools a:hover {
+    border-color: #8a8a8e;
     background: var(--panel-hover);
+}
+
+.tools h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 .tools p {
     margin-top: 4px;
     color: var(--muted);
+    font-size: 15px;
 }
 
 /* Playlist collages */
