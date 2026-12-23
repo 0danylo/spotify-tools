@@ -1077,6 +1077,11 @@ select {
     font-size: 15px;
 }
 
+.checks {
+    display: grid;
+    gap: 8px;
+}
+
 .check {
     display: flex;
     align-items: center;

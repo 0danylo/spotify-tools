@@ -182,3 +182,23 @@ test('the standard edition comes from the artist releases when the user only has
     assert.deepEqual(summarize(sources).albums.map(({ name, size }) => [name, size]), [['Album (Deluxe)', 18]]);
     assert.deepEqual(summarize(sources, catalogs).albums.map(({ name, size }) => [name, size]), [['Album', 11]]);
 });
+
+test('counting each song once ranks by songs and share, ties going to more songs', async () => {
+    const { summarize, sortItems } = await rank;
+    const often = album('often', 'Often', { tracks: 10 });
+    const full = album('full', 'Full', { tracks: 3, by: [artist('b')] });
+    const fullBig = album('big', 'Full and big', { tracks: 5, by: [artist('c')] });
+    const one = track('Hit', often);
+    const summary = summarize([
+        { name: 'Liked songs', tracks: [one, track('Two', often), ...['A', 'B', 'C'].map(n => track(n, full)), ...['D', 'E', 'F', 'G', 'H'].map(n => track(n, fullBig))] },
+        ...['Mix 1', 'Mix 2', 'Mix 3', 'Mix 4', 'Mix 5'].map(name => ({ name, tracks: [one] })),
+    ]);
+    const names = (by, once) => sortItems(summary.albums, by, { once }).map(({ name }) => name);
+
+    // With repeats, the album with one song in every playlist leads.
+    assert.deepEqual(names('count', false), ['Often', 'Full and big', 'Full']);
+    // Each song once: the most songs lead.
+    assert.deepEqual(names('count', true), ['Full and big', 'Full', 'Often']);
+    // Share of songs: both full albums are at 100%, and the bigger one wins the tie.
+    assert.deepEqual(names('perSong', true), ['Full and big', 'Full', 'Often']);
+});
