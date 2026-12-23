@@ -11,18 +11,35 @@ const ARTISTS_PER_REQUEST = 50;
 const count = (number, noun, plural = `${noun}s`) => `${number.toLocaleString()} ${number === 1 ? noun : plural}`;
 const perSong = item => (item.count / item.size).toFixed(1);
 
+// The share of an album's or artist's songs the user has. Only a full set shows 100%.
+const share = item => {
+    const percent = Math.round((item.songs.length / item.size) * 100);
+    return `${item.songs.length < item.size ? Math.min(percent, 99) : percent}%`;
+};
+
 const KINDS = [{ id: 'albums', label: 'Albums' }, { id: 'artists', label: 'Artists' }];
 
-const rankOptions = kind => [
-    { id: 'count', label: 'Most appearances', hint: 'Every time one of its songs is in your liked songs or a playlist.' },
-    {
-        id: 'perSong',
-        label: 'Per song',
-        hint: kind === 'albums'
-            ? 'Appearances divided by how many songs the album has, so short albums can rank high too.'
-            : 'Appearances divided by how many songs the artist has released.',
-    },
-];
+const rankOptions = (kind, once) => (once
+    ? [
+        { id: 'count', label: 'Most songs', hint: 'How many of its songs are in your liked songs or playlists.' },
+        {
+            id: 'perSong',
+            label: 'Share of songs',
+            hint: kind === 'albums'
+                ? 'How many of the album\'s songs you have, out of all of them. Ties go to the one with more songs.'
+                : 'How many of the artist\'s released songs you have, out of all of them. Ties go to the one with more songs.',
+        },
+    ]
+    : [
+        { id: 'count', label: 'Most appearances', hint: 'Every time one of its songs is in your liked songs or a playlist.' },
+        {
+            id: 'perSong',
+            label: 'Per song',
+            hint: kind === 'albums'
+                ? 'Appearances divided by how many songs the album has, so short albums can rank high too.'
+                : 'Appearances divided by how many songs the artist has released.',
+        },
+    ]);
 
 export const mount = async (root, { spotify, user, signal }) => {
     const catalogs = createCatalogs({ spotify });
@@ -46,6 +63,8 @@ export const mount = async (root, { spotify, user, signal }) => {
     const tabs = el('div', { className: 'tabs', role: 'group', ariaLabel: 'Show' });
     const rankChoice = el('div');
     const followedBox = el('input', { type: 'checkbox', id: 'include-followed' });
+    const onceBox = el('input', { type: 'checkbox', id: 'count-once' });
+    let once = false;
     const lookupNote = el('p', { className: 'note' });
     const leftOutNote = el('p', { className: 'note' });
     const list = el('ol', { className: 'ranking' });
@@ -64,7 +83,9 @@ export const mount = async (root, { spotify, user, signal }) => {
         el('div', { className: 'favorites-controls' },
             tabs,
             rankChoice,
-            el('label', { className: 'check', htmlFor: 'include-followed' }, followedBox, 'Include playlists you follow')),
+            el('div', { className: 'checks' },
+                el('label', { className: 'check', htmlFor: 'count-once' }, onceBox, 'Count each song once, even if it\'s in several playlists'),
+                el('label', { className: 'check', htmlFor: 'include-followed' }, followedBox, 'Include playlists you follow'))),
         lookupNote,
         leftOutNote,
         list,
@@ -85,7 +106,7 @@ export const mount = async (root, { spotify, user, signal }) => {
         rankChoice.replaceChildren(choice({
             name: 'rank-by',
             legend: 'Rank by',
-            options: rankOptions(kind),
+            options: rankOptions(kind, once),
             value: by,
             onChange: id => {
                 by = id;
@@ -136,9 +157,11 @@ export const mount = async (root, { spotify, user, signal }) => {
     const stats = item => {
         const parts = [];
         if (by === 'perSong') {
-            parts.push(`${perSong(item)} per song`);
+            parts.push(once ? share(item) : `${perSong(item)} per song`);
         }
-        parts.push(count(item.count, 'appearance'));
+        if (!once) {
+            parts.push(count(item.count, 'appearance'));
+        }
         parts.push(item.size ? `${item.songs.length} of ${count(item.size, 'song')}` : count(item.songs.length, 'song'));
         return parts.join(' · ');
     };
@@ -167,7 +190,7 @@ export const mount = async (root, { spotify, user, signal }) => {
                 songList(item)));
 
     const renderList = () => {
-        const items = sortItems(summary[kind], by);
+        const items = sortItems(summary[kind], by, { once });
         const waiting = kind === 'artists' && by === 'perSong' && lookup.state !== 'done';
 
         if (waiting) {
@@ -291,6 +314,12 @@ export const mount = async (root, { spotify, user, signal }) => {
         lookups = lookups.catch(() => {}).then(runLookup);
         return lookups;
     };
+
+    onceBox.addEventListener('change', () => {
+        once = onceBox.checked;
+        shown = PAGE_SIZE;
+        render();
+    });
 
     followedBox.addEventListener('change', async () => {
         includeFollowed = followedBox.checked;

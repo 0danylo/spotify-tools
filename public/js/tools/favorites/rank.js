@@ -179,14 +179,18 @@ export const summarize = (sources, catalogs = new Map()) => {
     };
 };
 
-// by is 'count' (most appearances) or 'perSong' (appearances divided by size). Items
-// without a known size can't be ranked per song and are left out.
-export const sortItems = (items, by) => {
-    const perSong = item => item.count / item.size;
+// How much an item counts: every appearance, or with once set, each song once.
+export const amount = (item, { once = false } = {}) => (once ? item.songs.length : item.count);
+
+// by is 'count' (the amount) or 'perSong' (the amount divided by size). Items without a
+// known size can't be ranked per song and are left out. Ties go to more songs.
+export const sortItems = (items, by, { once = false } = {}) => {
+    const perSong = item => amount(item, { once }) / item.size;
     const list = by === 'perSong' ? items.filter(({ size }) => size) : [...items];
     return list.sort((a, b) => (by === 'perSong' ? perSong(b) - perSong(a) : 0)
-        || b.count - a.count
+        || amount(b, { once }) - amount(a, { once })
         || b.songs.length - a.songs.length
+        || b.count - a.count
         || byName(a, b));
 };
 
