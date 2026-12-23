@@ -110,7 +110,7 @@ const render = async (notice = null) => {
     }
 };
 
-const loginError = finishLogin();
+const loginError = await finishLogin();
 session = startSession();
 window.addEventListener('hashchange', () => render());
 render(loginError && LOGIN_FAILED);
