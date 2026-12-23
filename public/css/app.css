@@ -1064,3 +1064,121 @@ select {
         grid-template-columns: 1fr;
     }
 }
+
+/* Favorite albums and artists */
+
+.favorites-controls {
+    display: grid;
+    gap: 20px;
+    margin: 24px 0 16px;
+}
+
+.favorites-controls .choice legend {
+    font-size: 15px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    cursor: pointer;
+}
+
+.check input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.ranking {
+    display: grid;
+    gap: 2px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rank-row {
+    display: grid;
+    grid-template-columns: 2.2em 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--panel-hover);
+}
+
+.rank-number {
+    padding-top: 2px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.rank-row img,
+.rank-row .no-cover {
+    width: 72px;
+    height: 72px;
+    background: var(--panel);
+    object-fit: cover;
+}
+
+.rank-row .artist-picture {
+    border-radius: 50%;
+}
+
+.rank-text {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    min-width: 0;
+}
+
+.rank-text strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rank-text > span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.rank-text .rank-stats {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-text > a {
+    font-size: 14px;
+}
+
+.rank-text details {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.rank-text summary {
+    cursor: pointer;
+}
+
+.rank-songs {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding-left: 22px;
+    color: var(--text);
+}
+
+@container (max-width: 480px) {
+    .rank-row {
+        grid-template-columns: 1.6em 56px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .rank-row img,
+    .rank-row .no-cover {
+        width: 56px;
+        height: 56px;
+    }
+}

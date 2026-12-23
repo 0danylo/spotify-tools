@@ -24,4 +24,10 @@ export const tools = [
         description: 'Group your songs by how they sound, not by genre, and explore the groups in a 3D map.',
         load: () => import('./clusters/tool.js'),
     },
+    {
+        id: 'favorites',
+        name: 'Favorite albums and artists',
+        description: 'Rank albums and artists by how often their songs appear in your liked songs and playlists.',
+        load: () => import('./favorites/tool.js'),
+    },
 ];
