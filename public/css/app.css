@@ -9,7 +9,7 @@
     --muted: #b4b4b8;
     --faint: #5c5c60;
     --accent: #1ed760;
-    --sidebar-width: 300px;
+    --sidebar-width: 340px;
 }
 
 * {
@@ -26,7 +26,7 @@ body {
     margin: 0;
     background: var(--page);
     color: var(--text);
-    font: 16px/1.5 system-ui, sans-serif;
+    font: 17px/1.55 system-ui, sans-serif;
 }
 
 /* Layout shared with the other project pages: a sidebar on the left with the
@@ -72,14 +72,26 @@ p {
 }
 
 h1 {
-    margin: 0 0 16px;
-    font-size: 28px;
-    line-height: 1.2;
+    margin: 0 0 10px;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
 }
 
 h2 {
-    font-size: 17px;
-    line-height: 1.35;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* What the page is for, under its title */
+.lede {
+    max-width: 60ch;
+    margin-bottom: 24px;
+    color: #dcdce0;
+    font-size: 20px;
+    line-height: 1.4;
 }
 
 ul {
@@ -125,7 +137,7 @@ button.primary:hover {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 10px;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .title .up {
@@ -142,7 +154,7 @@ button.primary:hover {
 }
 
 .brand {
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -150,8 +162,8 @@ button.primary:hover {
 .sidebar h2 {
     margin-bottom: 9px;
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -169,7 +181,10 @@ button.primary:hover {
 
 .tool-nav a {
     display: block;
-    padding: 10px 12px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--panel);
@@ -182,28 +197,11 @@ button.primary:hover {
     background: var(--panel-hover);
 }
 
-.tool-nav strong {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.tool-nav span {
-    display: block;
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
 /* The open tool, filled like a pressed button */
 .tool-nav a[aria-current="page"] {
     border-color: var(--text);
     background: var(--text);
     color: var(--page);
-}
-
-.tool-nav a[aria-current="page"] span {
-    color: #46464a;
 }
 
 #account[hidden] {
@@ -267,8 +265,7 @@ button.primary:hover {
     }
 
     .sidebar h2,
-    .account-name,
-    .tool-nav span {
+    .account-name {
         display: none;
     }
 
@@ -277,11 +274,20 @@ button.primary:hover {
     }
 
     .tool-nav a {
-        padding: 8px 12px;
+        padding: 10px 14px;
+        font-size: 17px;
     }
 
     main {
         padding-top: 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .lede {
+        font-size: 18px;
     }
 }
 
@@ -390,10 +396,28 @@ button.link:hover {
     background: none;
 }
 
-/* Home */
+/* Home: every tool with what it does */
 
-.home .note {
-    margin-bottom: 4px;
+.tool-list {
+    display: grid;
+    gap: 20px;
+    max-width: 60ch;
+    margin-top: 36px;
+}
+
+.tool-list a {
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tool-list a:hover {
+    text-decoration: underline;
+}
+
+.tool-list p {
+    margin-top: 2px;
+    color: var(--muted);
 }
 
 .collages {
@@ -533,7 +557,7 @@ button.song {
 }
 
 .song-text strong {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .song-text em {
@@ -566,7 +590,8 @@ button.song {
 }
 
 .selected .song-text strong {
-    font-size: 22px;
+    font-size: 26px;
+    font-weight: 800;
 }
 
 .meters {
@@ -625,7 +650,7 @@ button.song {
 .choice legend {
     margin-bottom: 8px;
     padding: 0;
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 700;
 }
 
@@ -664,8 +689,8 @@ button.song {
 }
 
 .match-score {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
@@ -750,7 +775,8 @@ button.song {
     display: block;
     margin-bottom: 8px;
     padding: 0;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 input[type="range"] {
@@ -937,7 +963,8 @@ select {
 
 .cluster h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .cluster > p {
@@ -1073,10 +1100,6 @@ select {
     margin: 24px 0 16px;
 }
 
-.favorites-controls .choice legend {
-    font-size: 15px;
-}
-
 .checks {
     display: grid;
     gap: 8px;
@@ -1139,7 +1162,8 @@ select {
 }
 
 .rank-text strong {
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 
@@ -1150,6 +1174,7 @@ select {
 
 .rank-text .rank-stats {
     color: var(--text);
+    font-size: 16px;
     font-variant-numeric: tabular-nums;
 }
 

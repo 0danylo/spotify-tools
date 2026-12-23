@@ -67,7 +67,7 @@ export const mount = async (root, { spotify, user, signal }) => {
     const retry = el('button', { type: 'button', hidden: true }, 'Try again');
     const explorer = el('div', { hidden: true });
     root.append(
-        el('p', {}, 'Groups your songs by their 8 attributes alone, without looking at genre. Change the number of clusters and they are worked out again.'),
+        el('p', {}, 'Change the number of clusters and they are worked out again.'),
         status, retry, explorer);
 
     const clusterInput = el('input', { type: 'range', min: MIN_CLUSTERS, max: MAX_CLUSTERS, value: k, id: 'cluster-count' });

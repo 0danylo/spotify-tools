@@ -77,8 +77,7 @@ export const mount = async (root, { spotify, user, signal }) => {
     }, 'Show more');
 
     root.append(
-        el('p', {}, 'Counts how often songs from each album and artist appear in your liked songs and playlists. '
-            + 'A song that is in your liked songs and in two playlists counts 3 times.'),
+        el('p', {}, 'A song that is in your liked songs and in two playlists counts 3 times.'),
         status,
         el('div', { className: 'favorites-controls' },
             tabs,

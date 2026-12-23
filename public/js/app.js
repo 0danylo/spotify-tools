@@ -98,9 +98,8 @@ const endSession = () => {
 };
 
 // Every tool, stacked in the sidebar so all of them are always in view.
-const toolLinks = tools.map(tool => el('a', { href: `#/${tool.id}` },
-    el('strong', {}, tool.name),
-    el('span', {}, tool.description)));
+// Names only. Each tool's page says what it does.
+const toolLinks = tools.map(tool => el('a', { href: `#/${tool.id}` }, tool.name));
 toolNav.replaceChildren(...toolLinks.map(link => el('li', {}, link)));
 
 const markCurrentTool = current => {
@@ -137,7 +136,11 @@ const renderAccount = async () => {
 const homePage = notice => el('div', { className: 'home' },
     el('h1', {}, 'Tools for your Spotify music'),
     notice ? message(notice) : null,
-    ...(session ? [el('p', { className: 'note' }, 'Pick a tool to start.')] : loginArea(notice)));
+    ...(session ? [] : loginArea(notice)),
+    // What each tool does, since the sidebar only has their names.
+    el('ul', { className: 'tool-list' }, ...tools.map(tool => el('li', {},
+        el('a', { href: `#/${tool.id}` }, tool.name),
+        el('p', {}, tool.description)))));
 
 const render = async (notice = null) => {
     leaveTool.abort();
@@ -155,10 +158,10 @@ const render = async (notice = null) => {
     }
 
     const root = el('div');
-    const page = [el('h1', {}, tool.name)];
+    const page = [el('h1', {}, tool.name), el('p', { className: 'lede' }, tool.description)];
 
     if (!session) {
-        main.replaceChildren(...page, notice ? message(notice) : el('p', {}, tool.description), ...loginArea(notice));
+        main.replaceChildren(...page, ...(notice ? [message(notice)] : []), ...loginArea(notice));
         return;
     }
     main.replaceChildren(...page, root);
