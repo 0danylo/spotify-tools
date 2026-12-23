@@ -14,7 +14,13 @@
     box-sizing: border-box;
 }
 
+/* Black on the root too, so no grey shows below a short page */
+html {
+    background: var(--page);
+}
+
 body {
+    min-height: 100vh;
     margin: 0;
     background: var(--page);
     color: var(--text);
@@ -100,9 +106,45 @@ button.primary:hover {
     outline-offset: 2px;
 }
 
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.crumbs span {
+    color: var(--line);
+}
+
+.crumbs .up {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.crumbs .up:hover {
+    color: var(--text);
+}
+
 .brand {
+    min-width: 0;
+    overflow: hidden;
     font-weight: 600;
     text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Phones: the Projects link and Log out fit, the account name doesn't */
+@media (max-width: 560px) {
+    #account {
+        flex-shrink: 0;
+    }
+
+    #account span {
+        display: none;
+    }
 }
 
 #account {
@@ -137,13 +179,34 @@ button.primary:hover {
     background: var(--panel);
 }
 
-/* Home */
+/* Home: centered on the screen, like the projects page */
+
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 154px);
+    padding-bottom: 6vh;
+    text-align: center;
+}
+
+.home .message {
+    text-align: left;
+}
 
 .tools {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 16px;
+    width: 100%;
     margin-top: 32px;
+    text-align: left;
+}
+
+.tools li {
+    flex: 0 1 336px;
 }
 
 .tools a {

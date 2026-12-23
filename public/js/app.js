@@ -57,8 +57,9 @@ const renderAccount = async () => {
     name.textContent = user?.display_name ?? '';
 };
 
-const homePage = () => el('div', {},
+const homePage = notice => el('div', { className: 'home' },
     el('h1', {}, 'Tools for your Spotify music'),
+    notice ? message(notice) : null,
     session ? null : loginButton(),
     el('ul', { className: 'tools' }, ...tools.map(tool =>
         el('li', {},
@@ -76,7 +77,7 @@ const render = async (notice = null) => {
     renderAccount();
 
     if (!tool) {
-        main.replaceChildren(...[notice && message(notice), homePage()].filter(Boolean));
+        main.replaceChildren(homePage(notice));
         return;
     }
 
