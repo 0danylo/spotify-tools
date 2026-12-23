@@ -9,15 +9,22 @@
 </head>
 
 <body>
-    <header>
-        <nav class="crumbs">
-            <a class="up" href="https://0danylo.github.io/">Projects</a>
-            <span aria-hidden="true">/</span>
-            <a class="brand" href="#/">Toolbox for Spotify</a>
-        </nav>
-        <div id="account"></div>
-    </header>
-    <main id="main"></main>
+    <div class="app">
+        <!-- Same layout as the other project pages: settings on the left, the work on the right -->
+        <aside class="sidebar">
+            <header class="title">
+                <a class="up" href="https://0danylo.github.io/">Projects</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a class="brand" href="#/">Toolbox for Spotify</a>
+            </header>
+            <nav aria-labelledby="tools-label">
+                <h2 id="tools-label">Tools</h2>
+                <ul class="tool-nav" id="tool-nav"></ul>
+            </nav>
+            <section id="account" aria-labelledby="account-label" hidden></section>
+        </aside>
+        <main id="main"></main>
+    </div>
     <script type="module" src="js/app.js"></script>
 </body>
 

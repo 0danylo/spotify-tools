@@ -7,7 +7,9 @@
     --line: #38383b;
     --text: #f2f2f2;
     --muted: #b4b4b8;
+    --faint: #5c5c60;
     --accent: #1ed760;
+    --sidebar-width: 300px;
 }
 
 * {
@@ -27,23 +29,35 @@ body {
     font: 16px/1.5 system-ui, sans-serif;
 }
 
-header,
-main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 16px 20px;
+/* Layout shared with the other project pages: a sidebar on the left with the
+   "Projects / name" title and the controls, the work on the right. */
+
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    gap: 32px;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
 }
 
-header {
+.sidebar {
+    position: sticky;
+    top: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 74px;
+    flex-direction: column;
+    gap: 14px;
+    height: 100vh;
+    padding-block: 18px 28px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
 main {
-    padding-bottom: 64px;
+    min-width: 0;
+    max-width: 1080px;
+    padding-block: 18px 64px;
+    /* Tools lay themselves out by the width they get, not the screen's */
+    container-type: inline-size;
 }
 
 a {
@@ -58,8 +72,8 @@ p {
 }
 
 h1 {
-    margin: 16px 0;
-    font-size: 30px;
+    margin: 0 0 16px;
+    font-size: 28px;
     line-height: 1.2;
 }
 
@@ -106,66 +120,171 @@ button.primary:hover {
     outline-offset: 2px;
 }
 
-.crumbs {
+.title {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    overflow: hidden;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    font-size: 18px;
 }
 
-.crumbs span {
-    color: var(--line);
-}
-
-.crumbs .up {
+.title .up {
     color: var(--muted);
     text-decoration: none;
 }
 
-.crumbs .up:hover {
+.title .up:hover {
     color: var(--text);
 }
 
+.title .sep {
+    color: var(--faint);
+}
+
 .brand {
-    min-width: 0;
-    overflow: hidden;
     font-weight: 600;
     text-decoration: none;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-/* Phones: the Projects link and Log out fit, the account name doesn't */
-@media (max-width: 560px) {
-    #account {
-        flex-shrink: 0;
-    }
-
-    #account span {
-        display: none;
-    }
+/* Section labels in the sidebar */
+.sidebar h2 {
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
+.sidebar nav,
 #account {
+    padding-top: 6px;
+}
+
+.tool-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tool-nav a {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.tool-nav a:hover {
+    border-color: #8a8a8e;
+    background: var(--panel-hover);
+}
+
+.tool-nav strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tool-nav span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* The open tool, filled like a pressed button */
+.tool-nav a[aria-current="page"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--page);
+}
+
+.tool-nav a[aria-current="page"] span {
+    color: #46464a;
+}
+
+#account[hidden] {
+    display: none;
+}
+
+.account-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    min-width: 0;
     color: var(--muted);
 }
 
-#account span {
+.account-name {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-#account button {
+.account-row button {
     flex-shrink: 0;
+    padding: 6px 14px;
 }
 
-.back,
+/* Phones: the sidebar sits above the tool, with Log out beside the title and the
+   tools still stacked, names only. */
+@media (max-width: 760px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        display: grid;
+        grid-template-areas:
+            "title account"
+            "tools tools";
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        height: auto;
+        padding-block: 14px;
+        overflow: visible;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar .title {
+        grid-area: title;
+    }
+
+    .sidebar nav {
+        grid-area: tools;
+        padding-top: 0;
+    }
+
+    #account {
+        grid-area: account;
+        padding-top: 0;
+    }
+
+    .sidebar h2,
+    .account-name,
+    .tool-nav span {
+        display: none;
+    }
+
+    .tool-nav {
+        gap: 6px;
+    }
+
+    .tool-nav a {
+        padding: 8px 12px;
+    }
+
+    main {
+        padding-top: 20px;
+    }
+}
+
 .note {
     color: var(--muted);
 }
@@ -194,10 +313,6 @@ button.primary:hover {
     cursor: pointer;
 }
 
-.home .own-app summary {
-    margin: 0 auto;
-}
-
 .own-app summary:hover {
     color: var(--text);
 }
@@ -207,10 +322,6 @@ button.primary:hover {
     border: 1px solid var(--line);
     border-radius: 14px;
     background: var(--panel);
-}
-
-.home .own-app[open] summary {
-    margin: 0;
 }
 
 .own-app p,
@@ -279,65 +390,11 @@ button.link:hover {
     background: none;
 }
 
-/* Home: centered on the screen, like the projects page */
+/* Home */
 
-.home {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 154px);
-    padding-bottom: 6vh;
-    text-align: center;
+.home .note {
+    margin-bottom: 4px;
 }
-
-.home .message {
-    text-align: left;
-}
-
-.tools {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    width: 100%;
-    margin-top: 32px;
-    text-align: left;
-}
-
-.tools li {
-    flex: 0 1 336px;
-}
-
-.tools a {
-    display: block;
-    height: 100%;
-    padding: 20px 24px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--panel);
-    text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
-}
-
-.tools a:hover {
-    border-color: #8a8a8e;
-    background: var(--panel-hover);
-}
-
-.tools h2 {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.tools p {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* Playlist collages */
 
 .collages {
     display: grid;
@@ -674,7 +731,7 @@ button.song {
     font-size: 14px;
 }
 
-@media (max-width: 640px) {
+@container (max-width: 640px) {
     .match {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -996,13 +1053,13 @@ select {
     color: var(--text);
 }
 
-@media (max-width: 900px) {
+@container (max-width: 980px) {
     .plot-layout {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-@media (max-width: 420px) {
+@container (max-width: 420px) {
     .cluster-body {
         grid-template-columns: 1fr;
     }
