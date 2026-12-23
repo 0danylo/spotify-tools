@@ -1,5 +1,7 @@
 import { el } from './dom.js';
-import { clearToken, finishLogin, getToken, logIn } from './session.js';
+import {
+    clearOwnClientId, clearToken, finishLogin, getOwnClientId, getToken, isClientId, logIn, redirectURI, setOwnClientId,
+} from './session.js';
 import { createSpotify } from './spotify.js';
 import { tools } from './tools/index.js';
 
@@ -11,6 +13,7 @@ const LOGIN_EXPIRED = 'Your login expired. Log in again to continue.';
 const NEW_PERMISSIONS = 'This tool uses permissions you have not approved yet. Log in again to approve them.';
 const LIMIT_REACHED = 'This app has reached its Spotify request limit. Try again later.';
 const NO_ACCESS = 'Spotify refused this account. The app owner may have to add it to the app in the Spotify dashboard.';
+const NOT_ADDED = "Spotify refused this account because it isn't on the list of people this site's Spotify app allows. You can still log in with your own Spotify app below.";
 const FAILED = "Couldn't reach Spotify. Reload the page to try again.";
 
 let session = null;
@@ -23,14 +26,68 @@ const startSession = () => {
     }
     const spotify = createSpotify(token);
     const user = spotify.getUser();
-    // Each place that awaits the user handles the error. This stops the browser
-    // from also logging it as unhandled when nothing is waiting yet.
-    user.catch(() => {});
+    // Each place that awaits the user handles the error. This also stops the browser
+    // from logging it as unhandled when nothing is waiting yet. Spotify accepts the
+    // login of someone the owner hasn't added and only refuses their first request,
+    // so this is where they find out.
+    user.catch(error => {
+        if (isNotAdded(error) && session?.user === user) {
+            endSession();
+            render(NOT_ADDED);
+        }
+    });
     return { spotify, user };
 };
 
+const isNotAdded = error => error?.status === 403 && /registered/i.test(error.message);
+
 const loginButton = () =>
     el('button', { className: 'primary', type: 'button', onclick: logIn }, 'Log in with Spotify');
+
+// Steps for making your own Spotify app, so people the owner hasn't added can log in.
+const ownAppPanel = open => {
+    const input = el('input', { type: 'text', placeholder: 'Client ID', spellcheck: false, autocomplete: 'off' });
+    const error = el('p', { className: 'own-app-error', role: 'alert' });
+    const save = event => {
+        event.preventDefault();
+        const id = input.value.trim();
+        if (!isClientId(id)) {
+            error.textContent = "A Client ID is 32 letters and numbers. Copy it from your app's settings in the dashboard.";
+            return;
+        }
+        setOwnClientId(id);
+        render();
+    };
+    return el('details', { className: 'own-app', open },
+        el('summary', {}, 'Use your own Spotify app'),
+        el('p', {}, "This site's Spotify app only works for people its owner has added. "
+            + 'To use it without being added, make your own Spotify app. That requires Spotify Premium.'),
+        el('ol', {},
+            el('li', {}, 'Open the ',
+                el('a', { href: 'https://developer.spotify.com/dashboard', target: '_blank', rel: 'noopener' }, 'Spotify developer dashboard'),
+                ' and create an app.'),
+            el('li', {}, 'Add this redirect URI: ', el('code', {}, redirectURI())),
+            el('li', {}, 'Under the APIs it uses, pick Web API, then save.'),
+            el('li', {}, "Copy the Client ID from the app's settings and paste it here.")),
+        el('form', { className: 'own-app-form', onsubmit: save },
+            input,
+            el('button', { type: 'submit' }, 'Use this app')),
+        error,
+        el('p', { className: 'note' }, 'The Client ID is saved in this browser only.'));
+};
+
+// The login button, plus either the own-app steps or a way back to this site's app.
+const loginArea = notice => {
+    if (!getOwnClientId()) {
+        return [loginButton(), ownAppPanel(notice === NOT_ADDED)];
+    }
+    const useSiteApp = () => {
+        clearOwnClientId();
+        render();
+    };
+    return [loginButton(), el('p', { className: 'own-app-on' }, 'Logging in with your own Spotify app. ',
+        el('button', { type: 'button', className: 'link', onclick: useSiteApp }, "Use this site's app instead"))];
+};
 
 const message = text => el('p', { className: 'message', role: 'alert' }, text);
 
@@ -60,7 +117,7 @@ const renderAccount = async () => {
 const homePage = notice => el('div', { className: 'home' },
     el('h1', {}, 'Tools for your Spotify music'),
     notice ? message(notice) : null,
-    session ? null : loginButton(),
+    ...(session ? [] : loginArea(notice)),
     el('ul', { className: 'tools' }, ...tools.map(tool =>
         el('li', {},
             el('a', { href: `#/${tool.id}` },
@@ -85,7 +142,7 @@ const render = async (notice = null) => {
     const page = [el('a', { className: 'back', href: '#/' }, 'All tools'), el('h1', {}, tool.name)];
 
     if (!session) {
-        main.replaceChildren(...page, notice ? message(notice) : el('p', {}, tool.description), loginButton());
+        main.replaceChildren(...page, notice ? message(notice) : el('p', {}, tool.description), ...loginArea(notice));
         return;
     }
     main.replaceChildren(...page, root);
@@ -100,9 +157,9 @@ const render = async (notice = null) => {
             return;
         }
         const missingPermission = error.status === 403 && /scope/i.test(error.message);
-        if (error.status === 401 || missingPermission) {
+        if (error.status === 401 || missingPermission || isNotAdded(error)) {
             endSession();
-            render(missingPermission ? NEW_PERMISSIONS : LOGIN_EXPIRED);
+            render(isNotAdded(error) ? NOT_ADDED : missingPermission ? NEW_PERMISSIONS : LOGIN_EXPIRED);
             return;
         }
         console.error(error);
