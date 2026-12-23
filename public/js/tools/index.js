@@ -27,7 +27,7 @@ export const tools = [
     },
     {
         id: 'favorites',
-        name: 'Your top albums and artists',
+        name: 'Top albums and artists',
         description: 'Rank albums and artists by how often their songs appear in your liked songs and playlists.',
         load: () => import('./favorites/tool.js'),
     },

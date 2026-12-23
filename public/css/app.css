@@ -1092,7 +1092,7 @@ select {
     }
 }
 
-/* Your top albums and artists */
+/* Top albums and artists */
 
 .favorites-controls {
     display: grid;
