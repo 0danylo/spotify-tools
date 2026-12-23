@@ -7,6 +7,7 @@ import { tools } from './tools/index.js';
 
 const main = document.getElementById('main');
 const account = document.getElementById('account');
+const toolNav = document.getElementById('tool-nav');
 
 const LOGIN_FAILED = 'Login failed. Try again.';
 const LOGIN_EXPIRED = 'Your login expired. Log in again to continue.';
@@ -96,8 +97,25 @@ const endSession = () => {
     session = null;
 };
 
+// Every tool, stacked in the sidebar so all of them are always in view.
+const toolLinks = tools.map(tool => el('a', { href: `#/${tool.id}` },
+    el('strong', {}, tool.name),
+    el('span', {}, tool.description)));
+toolNav.replaceChildren(...toolLinks.map(link => el('li', {}, link)));
+
+const markCurrentTool = current => {
+    toolLinks.forEach((link, i) => {
+        if (tools[i] === current) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+};
+
 const renderAccount = async () => {
     const current = session;
+    account.hidden = !current;
     account.replaceChildren();
     if (!current) {
         return;
@@ -107,8 +125,10 @@ const renderAccount = async () => {
         endSession();
         render();
     };
-    const name = el('span');
-    account.append(name, el('button', { type: 'button', onclick: logOut }, 'Log out'));
+    const name = el('span', { className: 'account-name' });
+    account.append(
+        el('h2', { id: 'account-label' }, 'Account'),
+        el('div', { className: 'account-row' }, name, el('button', { type: 'button', onclick: logOut }, 'Log out')));
 
     const user = await current.user.catch(() => null);
     name.textContent = user?.display_name ?? '';
@@ -117,12 +137,7 @@ const renderAccount = async () => {
 const homePage = notice => el('div', { className: 'home' },
     el('h1', {}, 'Tools for your Spotify music'),
     notice ? message(notice) : null,
-    ...(session ? [] : loginArea(notice)),
-    el('ul', { className: 'tools' }, ...tools.map(tool =>
-        el('li', {},
-            el('a', { href: `#/${tool.id}` },
-                el('h2', {}, tool.name),
-                el('p', {}, tool.description))))));
+    ...(session ? [el('p', { className: 'note' }, 'Pick a tool to start.')] : loginArea(notice)));
 
 const render = async (notice = null) => {
     leaveTool.abort();
@@ -131,6 +146,7 @@ const render = async (notice = null) => {
 
     const tool = tools.find(({ id }) => location.hash === `#/${id}`);
     document.title = tool ? `${tool.name} | Toolbox for Spotify` : 'Toolbox for Spotify';
+    markCurrentTool(tool);
     renderAccount();
 
     if (!tool) {
@@ -139,7 +155,7 @@ const render = async (notice = null) => {
     }
 
     const root = el('div');
-    const page = [el('a', { className: 'back', href: '#/' }, 'All tools'), el('h1', {}, tool.name)];
+    const page = [el('h1', {}, tool.name)];
 
     if (!session) {
         main.replaceChildren(...page, notice ? message(notice) : el('p', {}, tool.description), ...loginArea(notice));
