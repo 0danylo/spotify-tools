@@ -15,14 +15,15 @@ A set of small tools for your Spotify playlists. Log in once and use any of them
 
 1. Create `public/js/tools/<name>/tool.js` and export `mount(root, { spotify, user, signal })`. It draws the tool inside `root`.
 2. Add an entry to `public/js/tools/index.js`. The home page and navigation come from that list.
-3. If the tool uses a new Spotify permission, add it to `scopes` in `api/index.js`.
+3. If the tool uses a new Spotify permission, add it to `SCOPES` in `public/js/session.js`.
 
 `spotify` is the shared API client in `public/js/spotify.js`. It handles login, paging and rate limits. Pass `signal` to every call so requests stop when the user leaves the tool.
 
 ## Run locally
 
-1. In the Spotify dashboard, add `http://127.0.0.1:3000/callback` as a redirect URI. Spotify does not accept `localhost`.
-2. Put `CLIENT_SECRET=...` in a file named `.env`.
-3. Run `npm ci --ignore-scripts`, then `npm run dev`, and open http://127.0.0.1:3000.
+1. In the Spotify dashboard, add `http://127.0.0.1:3000/` as a redirect URI. Spotify does not accept `localhost`.
+2. Run `npm run dev` and open http://127.0.0.1:3000/.
+
+There is no server and no client secret: login uses Spotify's authorization code flow with PKCE, all in the browser. Every push to `main` runs the tests and publishes `public/` to https://0danylo.github.io/spotify-tools/ (see `.github/workflows/pages.yml`). That address is also a redirect URI in the dashboard.
 
 Run the tests with `npm test`. Node 22.9 or newer is required.
