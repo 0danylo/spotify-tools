@@ -48,7 +48,7 @@ body {
     height: 100vh;
     padding-block: 18px 28px;
     overflow-y: auto;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.45;
 }
 
@@ -137,7 +137,7 @@ button.primary:hover {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 10px;
-    font-size: 20px;
+    font-size: 21px;
 }
 
 .title .up {
@@ -162,7 +162,7 @@ button.primary:hover {
 .sidebar h2 {
     margin-bottom: 9px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -181,8 +181,8 @@ button.primary:hover {
 
 .tool-nav a {
     display: block;
-    padding: 12px 16px;
-    font-size: 18px;
+    padding: 12px 12px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.3;
     border: 1px solid var(--line);
@@ -225,7 +225,7 @@ button.primary:hover {
 
 .account-row button {
     flex-shrink: 0;
-    padding: 6px 14px;
+    padding: 7px 16px;
 }
 
 /* Phones: the sidebar sits above the tool, with Log out beside the title and the
@@ -275,7 +275,7 @@ button.primary:hover {
 
     .tool-nav a {
         padding: 10px 14px;
-        font-size: 17px;
+        font-size: 18px;
     }
 
     main {
