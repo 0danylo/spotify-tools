@@ -142,7 +142,7 @@ button.primary:hover {
 
 .title .up {
     display: flex;
-    opacity: 0.85;
+    color: var(--muted);
 }
 
 .title .up svg {
@@ -151,7 +151,7 @@ button.primary:hover {
 }
 
 .title .up:hover {
-    opacity: 1;
+    color: var(--text);
 }
 
 .title .sep {
