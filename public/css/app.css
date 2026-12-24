@@ -132,17 +132,22 @@ button.primary:hover {
     outline-offset: 2px;
 }
 
+/* Title: a home icon, then the site's name; the same on every tool */
 .title {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 10px;
+    align-items: center;
     font-size: 21px;
 }
 
 .title .up {
+    display: flex;
     color: var(--muted);
-    text-decoration: none;
+}
+
+.title .up svg {
+    width: 22px;
+    height: 22px;
 }
 
 .title .up:hover {
@@ -150,12 +155,53 @@ button.primary:hover {
 }
 
 .title .sep {
+    margin: 0 10px;
     color: var(--faint);
 }
 
 .brand {
     font-weight: 700;
     text-decoration: none;
+}
+
+/* The other tools, top right; wraps under the title if the name is too long */
+.tools {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+    padding-left: 6px;
+}
+
+.tools a {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    opacity: 0.8;
+}
+
+.tools a:hover {
+    opacity: 1;
+    background: var(--panel-hover);
+}
+
+.tools svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Bigger to tap on touch screens */
+@media (pointer: coarse) {
+    .tools a {
+        width: 28px;
+        height: 28px;
+    }
+
+    .tools svg {
+        width: 20px;
+        height: 20px;
+    }
 }
 
 /* Section labels in the sidebar */
