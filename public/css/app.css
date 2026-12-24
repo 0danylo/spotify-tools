@@ -164,8 +164,9 @@ button.primary:hover {
     text-decoration: none;
 }
 
-/* The tools, each in the same place in every tool; the one you are in is the small one.
-   In the title on narrow screens, where it wraps under the name if that is too long */
+/* The tools, each in the same place in every tool, in the projects page's order; the one you
+   are in is the small one, with a grey triangle pointing at it. In the title on narrow screens,
+   where it wraps under the name if that is too long */
 .tools {
     display: flex;
     gap: 2px;
@@ -174,6 +175,7 @@ button.primary:hover {
 }
 
 .tools a {
+    position: relative;
     display: grid;
     place-items: center;
     width: 28px;
@@ -201,8 +203,19 @@ button.primary:hover {
     height: 12px;
 }
 
-/* The same links twice: in the title on narrow screens, and in the page's top-right
-   corner on wide ones, as far from the top as from the right, scrolling away with the page. */
+.tools a[aria-current]::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 4px);
+    bottom: 1px;
+    width: 8px;
+    height: 5px;
+    background: var(--muted);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* The same links twice: in the title on narrow screens, and on wide ones a column in the
+   page's top-right corner, as far from the top as from the right, scrolling away with the page. */
 .tools-corner {
     display: none;
 }
@@ -210,6 +223,8 @@ button.primary:hover {
 @media (min-width: 761px) {
     .app {
         position: relative;
+        /* the column is in the space on the right */
+        padding-right: calc(max(19px, env(safe-area-inset-right, 0px)) + 48px);
     }
 
     .tools-title {
@@ -221,12 +236,27 @@ button.primary:hover {
         position: absolute;
         top: 19px;
         right: max(19px, env(safe-area-inset-right, 0px));
+        flex-direction: column;
         padding: 0;
     }
 
-    /* Page titles wrap before they reach it */
-    main h1 {
-        padding-right: 133px;
+    .tools-corner a {
+        width: 36px;
+        height: 36px;
+    }
+
+    .tools-corner svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .tools-corner a[aria-current]::before {
+        left: 3px;
+        top: calc(50% - 5px);
+        bottom: auto;
+        width: 6px;
+        height: 10px;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
     }
 }
 
