@@ -155,7 +155,7 @@ const render = async (notice = null) => {
     const { signal } = leaveTool;
 
     const tool = tools.find(({ id }) => location.hash === `#/${id}`);
-    document.title = tool ? `${tool.name} | Toolbox for Spotify` : 'Toolbox for Spotify';
+    document.title = tool ? `${tool.name} | Spotify tools` : 'Spotify tools';
     markCurrentTool(tool);
     renderAccount();
 

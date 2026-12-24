@@ -1,4 +1,4 @@
-# Toolbox for Spotify
+# Spotify tools
 
 A set of small tools for your Spotify playlists. Log in once and use any of them.
 
