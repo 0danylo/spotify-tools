@@ -181,7 +181,9 @@ button.primary:hover {
     opacity: 0.8;
 }
 
-.tools a:hover {
+/* the tool you are in is marked; each tool keeps its place in every tool */
+.tools a:hover,
+.tools a[aria-current] {
     opacity: 1;
     background: var(--panel-hover);
 }
@@ -229,7 +231,7 @@ button.primary:hover {
 
     /* Page titles wrap before they reach it */
     main h1 {
-        padding-right: 76px;
+        padding-right: 98px;
     }
 }
 
@@ -239,7 +241,7 @@ button.primary:hover {
     }
 
     main h1 {
-        padding-right: 100px;
+        padding-right: 130px;
     }
 }
 
