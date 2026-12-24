@@ -2,7 +2,7 @@ import { el } from '../../dom.js';
 import { ATTRIBUTES } from '../../songs/attribute-list.js';
 import { attributes, loadCatalog, loadRecent } from '../../songs/catalog.js';
 import { search, unique } from '../../songs/library.js';
-import { choice, comparison, cover, meters, songText, spotifyLink } from '../../songs/parts.js';
+import { attributeNote, choice, comparison, cover, meters, songText, spotifyLink } from '../../songs/parts.js';
 import { METHODS, rank } from './match.js';
 import { createSuggestions } from './suggestions.js';
 
@@ -244,6 +244,7 @@ export const mount = async (root, { spotify, user, signal }) => {
         if (attributes.get(selected.id)) {
             page.push(
                 meters(attributes.get(selected.id)),
+                attributeNote(),
                 el('div', { className: 'choices' },
                     choice({
                         name: 'source', legend: 'Where to look', options: SOURCES, value: source,

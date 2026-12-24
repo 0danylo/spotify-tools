@@ -1,9 +1,11 @@
 // Draws songs as dots in a 3D cube or on a 2D chart, on a canvas. Positions are
 // already scaled to -1..1 on each axis.
 
-// The three colors that stay distinct from each other on this background, for
-// colorblind viewers too. Checked with the palette validator.
-export const HIGHLIGHT_COLORS = ['#338ced', '#e76624', '#00a888'];
+// Cluster colors, in the order they are given out. The first three stay distinct on
+// this background for colorblind viewers too (checked with the palette validator).
+// Each later one is the color furthest from those before it, but past three some
+// pairs get close, so the plot also labels each colored cluster with its number.
+export const HIGHLIGHT_COLORS = ['#338ced', '#e76624', '#00a888', '#e24d8b', '#0aac23', '#9887ef', '#d28e05', '#eb6263'];
 const SURFACE = '#202020';
 const OTHER_SONGS = '#5c5c5c';
 const GRID = '#303030';

@@ -34,6 +34,10 @@ export const songText = (song, extra) => el('div', { className: 'song-text' },
 export const spotifyLink = song =>
     el('a', { href: song.url, target: '_blank', rel: 'noopener' }, 'Open in Spotify');
 
+// Shown wherever song attributes are, since they are estimates.
+export const ATTRIBUTE_CAVEAT = 'Song attributes may not be accurate.';
+export const attributeNote = () => el('p', { className: 'note' }, ATTRIBUTE_CAVEAT);
+
 export const meters = values => el('dl', { className: 'meters' },
     ...ATTRIBUTES.map(({ label, points, format }, i) => {
         const fill = el('div');
