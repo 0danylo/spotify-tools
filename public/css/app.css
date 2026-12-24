@@ -164,7 +164,7 @@ button.primary:hover {
     text-decoration: none;
 }
 
-/* The other tools, top right; wraps under the title if the name is too long */
+/* The other tools. In the title on narrow screens, where it wraps under the name if that is too long */
 .tools {
     display: flex;
     gap: 2px;
@@ -201,6 +201,45 @@ button.primary:hover {
     .tools svg {
         width: 20px;
         height: 20px;
+    }
+}
+
+/* The same links twice: in the title on narrow screens, and in the page's top-right
+   corner on wide ones, level with the title, scrolling away with the page. */
+.tools-corner {
+    display: none;
+}
+
+@media (min-width: 761px) {
+    .app {
+        position: relative;
+    }
+
+    .tools-title {
+        display: none;
+    }
+
+    .tools-corner {
+        display: flex;
+        position: absolute;
+        top: 23px;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        padding: 0;
+    }
+
+    /* Page titles wrap before they reach it */
+    main h1 {
+        padding-right: 76px;
+    }
+}
+
+@media (min-width: 761px) and (pointer: coarse) {
+    .tools-corner {
+        top: 19px;
+    }
+
+    main h1 {
+        padding-right: 100px;
     }
 }
 
