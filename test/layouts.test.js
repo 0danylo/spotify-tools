@@ -48,3 +48,10 @@ test('handles a playlist with no covers', async () => {
     const { getTopCovers } = await layouts;
     assert.deepEqual(getTopCovers([]).urls, []);
 });
+
+test('gives the largest image of each cover for drawing', async () => {
+    const { getTopCovers } = await layouts;
+    const { urls, large } = getTopCovers([track('b'), track('a'), track('a'), track('c'), track('d')]);
+    assert.equal(urls[0], 'a-300');
+    assert.deepEqual(large, urls.map(url => url.replace('-300', '-640')));
+});

@@ -22,10 +22,12 @@ const SQRT_3 = 1.73205
 const SQRT_4 = 2
 
 // Takes Spotify track objects and returns the covers to draw and where to draw
-// them, on a 300x300 canvas. Each location is [x, y, size].
+// them, on a 300x300 canvas. Each location is [x, y, size]. Covers are counted by
+// their 300 px image; large holds the biggest image of each, for a sharper collage.
 export const getTopCovers = tracks => {
     let freqs = new Map();
     let lens = new Map();
+    const largest = new Map();
 
     tracks.forEach(track => {
         // Removed songs come back as null, and local files have no cover art.
@@ -36,6 +38,7 @@ export const getTopCovers = tracks => {
 
         const url = images[1].url;
         const length = track.duration_ms;
+        largest.set(url, images[0].url);
 
         if (freqs.has(url)) {
             freqs.set(url, freqs.get(url) + 1);
@@ -58,8 +61,10 @@ export const getTopCovers = tracks => {
     const format = getFormat(Array.from(freqs.values()));
     const locations = getLocations(format);
 
+    const urls = Array.from(freqs.keys()).slice(0, locations.length);
     return {
-        urls: Array.from(freqs.keys()).slice(0, locations.length),
+        urls,
+        large: urls.map(url => largest.get(url)),
         locations: locations,
     };
 }

@@ -61,8 +61,7 @@ const ownAppPanel = open => {
     };
     return el('details', { className: 'own-app', open },
         el('summary', {}, 'Use your own Spotify app'),
-        el('p', {}, "This site's Spotify app only works for people its owner has added. "
-            + 'To use it without being added, make your own Spotify app. That requires Spotify Premium.'),
+        el('p', {}, 'Make your own Spotify app to log in without being added. That requires Spotify Premium.'),
         el('ol', {},
             el('li', {}, 'Open the ',
                 el('a', { href: 'https://developer.spotify.com/dashboard', target: '_blank', rel: 'noopener' }, 'Spotify developer dashboard'),
@@ -80,7 +79,15 @@ const ownAppPanel = open => {
 // The login button, plus either the own-app steps or a way back to this site's app.
 const loginArea = notice => {
     if (!getOwnClientId()) {
-        return [loginButton(), ownAppPanel(notice === NOT_ADDED)];
+        const notAdded = notice === NOT_ADDED;
+        return [
+            loginButton(),
+            // Most people aren't on the list, so they find out before Spotify refuses them.
+            notAdded ? null : el('p', { className: 'login-note' },
+                "Spotify only lets this site's app log in people its owner has added. "
+                + "If you haven't been added, use your own Spotify app instead."),
+            ownAppPanel(notAdded),
+        ].filter(Boolean);
     }
     const useSiteApp = () => {
         clearOwnClientId();
