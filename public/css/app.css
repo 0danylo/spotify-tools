@@ -123,6 +123,11 @@ button.primary {
     font-weight: 600;
 }
 
+/* Logged out, the login button sits close under a tool's description */
+.lede:has(+ button.primary) {
+    margin-bottom: 0;
+}
+
 button.primary:hover {
     background: #3be477;
 }
