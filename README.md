@@ -27,6 +27,6 @@ Spotify only lets the site's own app log in people its owner has added. Anyone e
 1. In the Spotify dashboard, add `http://127.0.0.1:3000/` as a redirect URI. Spotify does not accept `localhost`.
 2. Run `npm run dev` and open http://127.0.0.1:3000/.
 
-There is no server and no client secret: login uses Spotify's authorization code flow with PKCE, all in the browser. Every push to `main` runs the tests and publishes `public/` to https://0danylo.github.io/spotify-tools/ (see `.github/workflows/pages.yml`). That address is also a redirect URI in the dashboard.
+There is no server and no client secret: login uses Spotify's authorization code flow with PKCE, all in the browser. Every push to `main` runs the tests and publishes `public/` and `icons/` to https://0danylo.github.io/spotify-tools/ (see `.github/workflows/pages.yml`). That address is also a redirect URI in the dashboard.
 
 Run the tests with `npm test`. Node 22.9 or newer is required.

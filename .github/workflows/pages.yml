@@ -1,4 +1,4 @@
-# Tests, then publishes public/ to GitHub Pages on every push to main.
+# Tests, then publishes public/ and icons/ to GitHub Pages on every push to main.
 name: Pages
 
 on:
@@ -24,10 +24,11 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: cp -r public _site && cp -r icons _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: public
+          path: _site
 
   deploy:
     needs: build
