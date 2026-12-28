@@ -413,7 +413,7 @@ button.link:hover {
     background: none;
 }
 
-/* Home: only the login. With no title above it, it starts level with the sidebar's. */
+/* Home: a prompt and the login. With no title above them, they start level with the sidebar's. */
 .home > :first-child {
     margin-top: 0;
 }

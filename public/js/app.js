@@ -140,8 +140,10 @@ const renderAccount = async () => {
     name.textContent = user?.display_name ?? '';
 };
 
-// Only the login, if logged out. The sidebar lists the tools, and each tool's page says what it does.
+// A prompt to pick a tool, and the login if logged out. The sidebar lists the tools, and each
+// tool's page says what it does.
 const homePage = notice => el('div', { className: 'home' },
+    el('p', { className: 'lede' }, 'Pick a tool to start.'),
     notice ? message(notice) : null,
     ...(session ? [] : loginArea(notice)));
 
