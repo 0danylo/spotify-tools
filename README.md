@@ -17,7 +17,7 @@ Spotify only lets the site's own app log in people its owner has added. Anyone e
 ## Add a tool
 
 1. Create `public/js/tools/<name>/tool.js` and export `mount(root, { spotify, user, signal })`. It draws the tool inside `root`.
-2. Add an entry to `public/js/tools/index.js`. The sidebar, the home page list and the description under each tool's title come from that list.
+2. Add an entry to `public/js/tools/index.js`. The sidebar and the description under each tool's title come from that list.
 3. If the tool uses a new Spotify permission, add it to `SCOPES` in `public/js/session.js`.
 
 `spotify` is the shared API client in `public/js/spotify.js`. It handles login, paging and rate limits. Pass `signal` to every call so requests stop when the user leaves the tool.

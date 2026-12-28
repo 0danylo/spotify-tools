@@ -1,6 +1,5 @@
 // Every tool in the app. To add one, create a folder next to this file and list
-// it here. The sidebar, the home page list and the line under each tool's title come from
-// this array.
+// it here. The sidebar and the line under each tool's title come from this array.
 //
 // load() returns a module that exports:
 //   mount(root, { spotify, user, signal })

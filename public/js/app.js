@@ -140,14 +140,10 @@ const renderAccount = async () => {
     name.textContent = user?.display_name ?? '';
 };
 
+// Only the login, if logged out. The sidebar lists the tools, and each tool's page says what it does.
 const homePage = notice => el('div', { className: 'home' },
-    el('h1', {}, 'Tools for your Spotify music'),
     notice ? message(notice) : null,
-    ...(session ? [] : loginArea(notice)),
-    // What each tool does, since the sidebar only has their names.
-    el('ul', { className: 'tool-list' }, ...tools.map(tool => el('li', {},
-        el('a', { href: `#/${tool.id}` }, tool.name),
-        el('p', {}, tool.description)))));
+    ...(session ? [] : loginArea(notice)));
 
 const render = async (notice = null) => {
     leaveTool.abort();

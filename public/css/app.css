@@ -413,28 +413,9 @@ button.link:hover {
     background: none;
 }
 
-/* Home: every tool with what it does */
-
-.tool-list {
-    display: grid;
-    gap: 20px;
-    max-width: 60ch;
-    margin-top: 36px;
-}
-
-.tool-list a {
-    font-size: 22px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.tool-list a:hover {
-    text-decoration: underline;
-}
-
-.tool-list p {
-    margin-top: 2px;
-    color: var(--muted);
+/* Home: only the login. With no title above it, it starts level with the sidebar's. */
+.home > :first-child {
+    margin-top: 0;
 }
 
 .collages {
